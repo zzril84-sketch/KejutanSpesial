@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selamat! Kamu Memenangkan Hadiah Spesial Hari Ini</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: radial-gradient(circle at center, #fffbeb 0%, #fef3c7 45%, #fde68a 100%);
+            color: #1e293b;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+            user-select: none;
+        }
+
+        /* =========================================
+           FASE 1: TAMPILAN AWAL SUPER CERIA & MENGUNDANG
+           ========================================= */
+        .sunburst {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            width: 220vmax;
+            height: 220vmax;
+            transform: translate(-50%, -50%);
+            background: repeating-conic-gradient(
+                from 0deg,
+                rgba(251, 191, 36, 0.2) 0deg 12deg,
+                transparent 12deg 24deg
+            );
+            animation: spinRays 20s linear infinite;
+            pointer-events: none;
+            z-index: 0;
+        }
+        @keyframes spinRays {
+            from { transform: translate(-50%, -50%) rotate(0deg); }
+            to { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+
+        #confetti-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .floating-emoji {
+            position: fixed;
+            font-size: 28px;
+            pointer-events: none;
+            z-index: 1;
+            animation: floatUp linear infinite;
+            opacity: 0.75;
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(105vh) rotate(0deg); opacity: 0; }
+            15% { opacity: 0.85; }
+            85% { opacity: 0.85; }
+            100% { transform: translateY(-15vh) rotate(360deg); opacity: 0; }
+        }
+
+        #gift-card {
+            position: relative;
+            z-index: 5;
+            background: rgba(255, 255, 255, 0.97);
+            backdrop-filter: blur(12px);
+            width: 92%;
+            max-width: 450px;
+            padding: 44px 32px;
+            border-radius: 32px;
+            box-shadow: 0 30px 70px rgba(234, 88, 12, 0.3), 0 0 0 6px rgba(255, 255, 255, 0.9);
+            text-align: center;
+            animation: floatCard 2.6s ease-in-out infinite;
+        }
+        @keyframes floatCard {
+            0%, 100% { transform: translateY(0px) scale(1); }
+            50% { transform: translateY(-12px) scale(1.015); }
+        }
+        .badge-top {
+            display: inline-block;
+            background: linear-gradient(90deg, #f59e0b, #ef4444, #ec4899, #8b5cf6);
+            background-size: 300% auto;
+            animation: gradientFlow 2.5s linear infinite;
+            color: #ffffff;
+            font-size: 12px;
+            font-weight: 800;
+            padding: 7px 18px;
+            border-radius: 999px;
+            margin-bottom: 18px;
+            letter-spacing: 1.2px;
+            box-shadow: 0 6px 18px rgba(236, 72, 153, 0.35);
+        }
+        @keyframes gradientFlow {
+            0% { background-position: 0% center; }
+            100% { background-position: 300% center; }
+        }
+        .gift-wrapper {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 16px;
+        }
+        .gift-glow {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 120px;
+            height: 120px;
+            transform: translate(-50%, -50%);
+            background: radial-gradient(circle, rgba(251, 191, 36, 0.75) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: pulseGlow 1.3s infinite alternate;
+        }
+        @keyframes pulseGlow {
+            from { transform: translate(-50%, -50%) scale(0.85); opacity: 0.6; }
+            to { transform: translate(-50%, -50%) scale(1.4); opacity: 1; }
+        }
+        .gift-icon {
+            position: relative;
+            font-size: 88px;
+            display: inline-block;
+            filter: drop-shadow(0 12px 20px rgba(245, 158, 11, 0.4));
+            animation: wiggleGift 1s infinite;
+        }
+        @keyframes wiggleGift {
+            0%, 100% { transform: scale(1) rotate(0deg); }
+            15% { transform: scale(1.16) rotate(-9deg); }
+            30% { transform: scale(1.16) rotate(9deg); }
+            45% { transform: scale(1.12) rotate(-6deg); }
+            60% { transform: scale(1.12) rotate(6deg); }
+            75% { transform: scale(1.06) rotate(0deg); }
+        }
+        #gift-card h1 {
+            font-size: 28px;
+            font-weight: 900;
+            color: #0f172a;
+            margin-bottom: 10px;
+        }
+        #gift-card p {
+            font-size: 15px;
+            color: #475569;
+            line-height: 1.6;
+            margin-bottom: 26px;
+        }
+        .btn-claim {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #f59e0b 0%, #ea580c 50%, #e11d48 100%);
+            color: #ffffff;
+            border: none;
+            width: 100%;
+            padding: 18px 24px;
+            font-size: 18px;
+            font-weight: 800;
+            border-radius: 18px;
+            cursor: pointer;
+            box-shadow: 0 14px 32px rgba(225, 29, 72, 0.45);
+            transition: transform 0.15s, box-shadow 0.15s;
+            letter-spacing: 0.5px;
+        }
+        .btn-claim::after {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -60%;
+            width: 45%;
+            height: 200%;
+            background: rgba(255, 255, 255, 0.45);
+            transform: rotate(25deg);
+            animation: shineSweep 2.2s infinite;
+        }
+        @keyframes shineSweep {
+            0% { left: -60%; }
+            40%, 100% { left: 135%; }
+        }
+        .btn-claim:hover {
+            transform: translateY(-3px) scale(1.02);
+        }
+        .progress-wrap {
+            display: none;
+            margin-top: 22px;
+        }
+        .progress-bar-bg {
+            width: 100%;
+            height: 12px;
+            background: #ffedd5;
+            border-radius: 999px;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+        .progress-bar-fill {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, #f59e0b, #ec4899, #10b981);
+            transition: width 0.06s linear;
+        }
+        .loading-text {
+            font-size: 14px;
+            font-weight: 700;
+            color: #ea580c;
+        }
+
+        /* =========================================
+           FASE 2: MODE HOROR EKSTREM & PSIKOLOGIS
+           ========================================= */
+        body.hacked-mode {
+            background: #000000;
+            color: #ff0000;
+            font-family: 'Courier New', Courier, monospace;
+            cursor: none;
+        }
+
+        #blood-matrix {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 10;
+            opacity: 0.42;
+            pointer-events: none;
+        }
+        body.hacked-mode #blood-matrix {
+            display: block;
+        }
+
+        #cracked-glass {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 48;
+            pointer-events: none;
+            opacity: 0.78;
+        }
+        body.hacked-mode #cracked-glass {
+            display: block;
+        }
+
+        .blood-vignette {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            box-shadow: inset 0 0 180px rgba(255, 0, 0, 0.95);
+            pointer-events: none;
+            z-index: 46;
+            animation: vignettePulse 0.35s infinite alternate;
+        }
+        body.hacked-mode .blood-vignette {
+            display: block;
+        }
+        @keyframes vignettePulse {
+            0% { box-shadow: inset 0 0 110px rgba(160, 0, 0, 0.75); }
+            100% { box-shadow: inset 0 0 240px rgba(255, 0, 0, 1); }
+        }
+
+        .crt-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: repeating-linear-gradient(
+                0deg,
+                rgba(0, 0, 0, 0.5),
+                rgba(0, 0, 0, 0.5) 1px,
+                transparent 1px,
+                transparent 3px
+            );
+            pointer-events: none;
+            z-index: 50;
+        }
+        body.hacked-mode .crt-overlay {
+            display: block;
+        }
+
+        #scare-flash {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: #000000;
+            color: #ff0000;
+            z-index: 80;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            pointer-events: none;
+        }
+        .demon-face {
+            font-size: clamp(16px, 3.2vw, 28px);
+            line-height: 1.05;
+            font-weight: 900;
+            white-space: pre;
+            text-shadow: 0 0 30px #ff0000, 6px 0 #ffffff, -6px 0 #00ffff;
+            animation: faceShake 0.08s infinite;
+        }
+        @keyframes faceShake {
+            0% { transform: scale(1) translate(0, 0); }
+            50% { transform: scale(1.07) translate(-5px, 4px); }
+            100% { transform: scale(0.98) translate(5px, -4px); }
+        }
+        .scare-caption {
+            font-size: clamp(28px, 5.5vw, 54px);
+            font-weight: 900;
+            letter-spacing: 7px;
+            margin-top: 14px;
+            color: #ffffff;
+            text-shadow: 4px 0 #ff0000, -4px 0 #00ffff;
+        }
+
+        #spy-cam-box {
+            display: none;
+            position: fixed;
+            top: 16px;
+            right: 16px;
+            width: 190px;
+            height: 120px;
+            background: #0a0000;
+            border: 2px solid #ff0000;
+            box-shadow: 0 0 25px rgba(255, 0, 0, 0.85);
+            z-index: 42;
+            padding: 8px;
+            text-align: left;
+            overflow: hidden;
+        }
+        body.hacked-mode #spy-cam-box {
+            display: block;
+        }
+        .rec-dot {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            background: #ff0000;
+            border-radius: 50%;
+            margin-right: 6px;
+            animation: blinkFast 0.4s infinite;
+        }
+        .cam-feed-sim {
+            width: 100%;
+            height: 78px;
+            margin-top: 6px;
+            background: repeating-radial-gradient(circle at 50% 45%, #220000 0, #000000 12px);
+            border: 1px solid #660000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+        .target-reticle {
+            width: 48px;
+            height: 48px;
+            border: 2px dashed #ff0000;
+            border-radius: 50%;
+            animation: spinRays 4s linear infinite;
+        }
+
+        #override-screen {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 16px;
+            z-index: 25;
+        }
+        body.hacked-mode #override-screen {
+            display: flex;
+        }
+
+        .glitch-title {
+            font-size: clamp(34px, 7.5vw, 80px);
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            color: #ffffff;
+            position: relative;
+            text-shadow: 4px 0 #ff0000, -4px 0 #00ffff;
+            animation: glitch-skew 0.18s infinite linear alternate-reverse;
+            margin-bottom: 12px;
+        }
+        .glitch-title::before,
+        .glitch-title::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+        .glitch-title::before {
+            left: 4px;
+            text-shadow: -3px 0 #ff0000;
+            clip: rect(20px, 9999px, 85px, 0);
+            animation: glitch-anim-1 0.9s infinite linear alternate-reverse;
+        }
+        .glitch-title::after {
+            left: -4px;
+            text-shadow: -3px 0 #00ffff;
+            clip: rect(75px, 9999px, 140px, 0);
+            animation: glitch-anim-2 0.7s infinite linear alternate-reverse;
+        }
+
+        .warning-box {
+            border: 2px solid #ff0000;
+            background: rgba(10, 0, 0, 0.94);
+            box-shadow: 0 0 55px rgba(255, 0, 0, 0.9);
+            padding: 20px 24px;
+            max-width: 740px;
+            width: 100%;
+        }
+        .warning-sub {
+            color: #ff1e1e;
+            font-size: clamp(14px, 2.6vw, 19px);
+            font-weight: 900;
+            margin-bottom: 12px;
+            letter-spacing: 1.5px;
+            animation: blinkFast 0.25s infinite;
+        }
+        @keyframes blinkFast {
+            0%, 49% { opacity: 1; }
+            50%, 100% { opacity: 0.1; }
+        }
+        .device-info-bar {
+            background: #2b0000;
+            border: 1px solid #ff0000;
+            color: #ffcccc;
+            font-size: 12px;
+            padding: 9px 12px;
+            margin-bottom: 12px;
+            text-align: left;
+            line-height: 1.5;
+        }
+        .log-stream {
+            font-size: 13px;
+            color: #ff4d4d;
+            text-align: left;
+            height: 130px;
+            overflow: hidden;
+            background: #000000;
+            border: 1px solid #990000;
+            padding: 10px;
+            margin-bottom: 14px;
+            line-height: 1.5;
+        }
+        .status-banner {
+            font-size: clamp(17px, 3.6vw, 25px);
+            font-weight: 900;
+            color: #ffffff;
+            background: #b91c1c;
+            padding: 12px 18px;
+            letter-spacing: 3px;
+            border: 1px solid #ff6666;
+            animation: pulse-red 0.4s infinite;
+        }
+
+        .fake-popup {
+            position: fixed;
+            background: #120000;
+            border: 2px solid #ff0000;
+            box-shadow: 0 0 32px rgba(255, 0, 0, 0.95);
+            color: #ffffff;
+            width: 260px;
+            z-index: 38;
+            font-size: 12px;
+            text-align: left;
+            animation: popIn 0.09s ease-out;
+        }
+        @keyframes popIn {
+            from { transform: scale(0.5); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+        .fake-popup-header {
+            background: #b91c1c;
+            padding: 5px 10px;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+        }
+        .fake-popup-body {
+            padding: 11px;
+            color: #fca5a5;
+            line-height: 1.4;
+        }
+
+        #ghost-cursor {
+            display: none;
+            position: fixed;
+            width: 24px;
+            height: 24px;
+            border: 2px solid #ff0000;
+            border-radius: 50%;
+            box-shadow: 0 0 15px #ff0000;
+            pointer-events: none;
+            z-index: 90;
+            transform: translate(-50%, -50%);
+        }
+        body.hacked-mode #ghost-cursor {
+            display: block;
+        }
+
+        .glitch-bar {
+            position: fixed;
+            left: 0;
+            width: 100%;
+            background: rgba(255, 0, 0, 0.55);
+            z-index: 32;
+            pointer-events: none;
+            display: none;
+        }
+
+        @keyframes glitch-skew {
+            0% { transform: skew(0deg); }
+            20% { transform: skew(-8deg); }
+            40% { transform: skew(7deg); }
+            60% { transform: skew(-6deg); }
+            80% { transform: skew(8deg); }
+            100% { transform: skew(0deg); }
+        }
+        @keyframes glitch-anim-1 {
+            0% { clip: rect(12px, 9999px, 54px, 0); }
+            25% { clip: rect(68px, 9999px, 110px, 0); }
+            50% { clip: rect(5px, 9999px, 32px, 0); }
+            75% { clip: rect(80px, 9999px, 130px, 0); }
+            100% { clip: rect(40px, 9999px, 95px, 0); }
+        }
+        @keyframes glitch-anim-2 {
+            0% { clip: rect(65px, 9999px, 119px, 0); }
+            25% { clip: rect(15px, 9999px, 45px, 0); }
+            50% { clip: rect(90px, 9999px, 140px, 0); }
+            75% { clip: rect(25px, 9999px, 70px, 0); }
+            100% { clip: rect(50px, 9999px, 85px, 0); }
+        }
+        @keyframes pulse-red {
+            0%, 100% { background-color: #b91c1c; }
+            50% { background-color: #3b0000; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="sunburst" id="sunburst-bg"></div>
+    <canvas id="confetti-canvas"></canvas>
+    <div id="floating-emojis-container"></div>
+
+    <!-- Tampilan Awal Super Menarik & Ceria -->
+    <div id="gift-card">
+        <div class="badge-top">🎊 KEJUTAN SPESIAL UNTUKMU 🎊</div>
+        <div class="gift-wrapper">
+            <div class="gift-glow"></div>
+            <div class="gift-icon">🎁</div>
+        </div>
+        <h1>Ada Bingkisan Misteri!</h1>
+        <p>Seseorang mengirimkan paket kejutan khusus hari ini. Klik tombol di bawah untuk membuka isinya sekarang!</p>
+        
+        <button class="btn-claim" id="btn-open-gift">Buka Kejutan Sekarang ✨</button>
+
+        <div class="progress-wrap" id="progress-wrap">
+            <div class="progress-bar-bg">
+                <div class="progress-bar-fill" id="progress-fill"></div>
+            </div>
+            <div class="loading-text" id="loading-msg">Membuka segel hadiah... 0%</div>
+        </div>
+    </div>
+
+    <!-- Efek Horor Ekstrem -->
+    <canvas id="blood-matrix"></canvas>
+    <div class="blood-vignette"></div>
+    <div class="crt-overlay"></div>
+    <div class="glitch-bar" id="glitch-bar-1"></div>
+    <div class="glitch-bar" id="glitch-bar-2"></div>
+    <div id="ghost-cursor"></div>
+
+    <!-- Retakan Kaca Layar -->
+    <svg id="cracked-glass" viewBox="0 0 1000 1000" preserveAspectRatio="none">
+        <g stroke="rgba(255,255,255,0.45)" stroke-width="2" fill="none">
+            <polyline points="500,500 420,380 310,290 150,120" />
+            <polyline points="500,500 610,360 740,250 920,80" />
+            <polyline points="500,500 380,560 220,680 40,890" />
+            <polyline points="500,500 640,590 810,720 960,940" />
+            <polyline points="500,500 490,310 520,140 480,0" />
+            <polyline points="500,500 530,690 470,850 510,1000" />
+            <polyline points="420,380 510,350 610,360 640,590 530,690 380,560 420,380" />
+            <polyline points="310,290 490,310 740,250 810,720 470,850 220,680 310,290" />
+        </g>
+    </svg>
+
+    <!-- Kotak Kamera Pengintai Palsu -->
+    <div id="spy-cam-box">
+        <div style="font-size: 11px; font-weight: bold; color: #ff3333;">
+            <span class="rec-dot"></span>CAM_01 // LIVE FEED
+        </div>
+        <div class="cam-feed-sim">
+            <div class="target-reticle"></div>
+            <span style="position:absolute; bottom:4px; left:6px; font-size:9px; color:#ff6666;">FACE DETECTED</span>
+        </div>
+    </div>
+
+    <!-- Kilatan Wajah / Tengkorak Jumpscare -->
+    <div id="scare-flash">
+        <div class="demon-face">
+        .--.
+      .'          '.
+     /   O      O       :                :
+    |                |
+    :   \        /   :
+     \   '------'   /
+      '.          .'
+        '-......-'
+      [ ENTITY_666 ]
+        </div>
+        <div class="scare-caption">DON'T LOOK BEHIND YOU</div>
+    </div>
+
+    <!-- Layar Override Berkelanjutan -->
+    <div id="override-screen">
+        <div class="glitch-title" data-text="SYSTEM OVERRIDE">SYSTEM OVERRIDE</div>
+        
+        <div class="warning-box">
+            <div class="warning-sub">⚠ FATAL BREACH // KENDALI PENUH DIAMBIL ALIH ⚠</div>
+            <div class="device-info-bar" id="device-footprint">
+                MENGIDENTIFIKASI PERANGKAT...
+            </div>
+            <div class="log-stream" id="log-output"></div>
+            <div class="status-banner" id="status-banner">SYSTEM LOCKED — NO ESCAPE</div>
+        </div>
+    </div>
+
+    <script>
+        // ==========================================
+        // 1. ANIMASI CERIA & MENGUNDANG DI HALAMAN AWAL
+        // ==========================================
+        const confettiCanvas = document.getElementById('confetti-canvas');
+        const cCtx = confettiCanvas.getContext('2d');
+        let confettiActive = true;
+
+        function resizeConfetti() {
+            confettiCanvas.width = window.innerWidth;
+            confettiCanvas.height = window.innerHeight;
+        }
+        resizeConfetti();
+        window.addEventListener('resize', resizeConfetti);
+
+        const colors = ['#f59e0b', '#10b981', '#3b82f6', '#ec4899', '#8b5cf6', '#ef4444'];
+        const pieces = Array.from({ length: 120 }, () => ({
+            x: Math.random() * confettiCanvas.width,
+            y: Math.random() * confettiCanvas.height - confettiCanvas.height,
+            w: Math.random() * 12 + 5,
+            h: Math.random() * 7 + 4,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            speed: Math.random() * 3 + 1.4,
+            angle: Math.random() * 360,
+            spin: (Math.random() - 0.5) * 8,
+            isCircle: Math.random() > 0.6
+        }));
+
+        function drawConfetti() {
+            if (!confettiActive) return;
+            cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+            for (let p of pieces) {
+                p.y += p.speed;
+                p.angle += p.spin;
+                if (p.y > confettiCanvas.height) {
+                    p.y = -15;
+                    p.x = Math.random() * confettiCanvas.width;
+                }
+                cCtx.save();
+                cCtx.translate(p.x, p.y);
+                cCtx.rotate((p.angle * Math.PI) / 180);
+                cCtx.fillStyle = p.color;
+                if (p.isCircle) {
+                    cCtx.beginPath();
+                    cCtx.arc(0, 0, p.w / 2, 0, Math.PI * 2);
+                    cCtx.fill();
+                } else {
+                    cCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+                }
+                cCtx.restore();
+            }
+            requestAnimationFrame(drawConfetti);
+        }
+        drawConfetti();
+
+        const emojiContainer = document.getElementById('floating-emojis-container');
+        const happyEmojis = ['🎈', '✨', '🎉', '🎊', '⭐', '💫'];
+        for (let i = 0; i < 16; i++) {
+            const el = document.createElement('div');
+            el.className = 'floating-emoji';
+            el.textContent = happyEmojis[i % happyEmojis.length];
+            el.style.left = (Math.random() * 95) + 'vw';
+            el.style.animationDuration = (6 + Math.random() * 6) + 's';
+            el.style.animationDelay = (Math.random() * 5) + 's';
+            emojiContainer.appendChild(el);
+        }
+
+        // ==========================================
+        // 2. MESIN AUDIO HOROR EKSTREM (WEB AUDIO API)
+        // ==========================================
+        let audioCtx = null;
+
+        function initAudio() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function playHappyChime() {
+            try {
+                initAudio();
+                const notes = [523.25, 659.25, 783.99, 1046.50];
+                notes.forEach((freq, idx) => {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(freq, audioCtx.currentTime + idx * 0.08);
+                    gain.gain.setValueAtTime(0.11, audioCtx.currentTime + idx * 0.08);
+                    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + idx * 0.08 + 0.3);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(audioCtx.currentTime + idx * 0.08);
+                    osc.stop(audioCtx.currentTime + idx * 0.08 + 0.3);
+                });
+            } catch (e) {}
+        }
+
+        function playExtremeDuar() {
+            try {
+                initAudio();
+                const now = audioCtx.currentTime;
+
+                const bassOsc = audioCtx.createOscillator();
+                const bassGain = audioCtx.createGain();
+                bassOsc.type = 'sawtooth';
+                bassOsc.frequency.setValueAtTime(180, now);
+                bassOsc.frequency.exponentialRampToValueAtTime(18, now + 1.3);
+                bassGain.gain.setValueAtTime(0.65, now);
+                bassGain.gain.exponentialRampToValueAtTime(0.001, now + 1.35);
+                bassOsc.connect(bassGain);
+                bassGain.connect(audioCtx.destination);
+                bassOsc.start(now);
+                bassOsc.stop(now + 1.35);
+
+                const bufferSize = audioCtx.sampleRate * 1.1;
+                const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+                const output = noiseBuffer.getChannelData(0);
+                for (let i = 0; i < bufferSize; i++) {
+                    output[i] = Math.random() * 2 - 1;
+                }
+                const whiteNoise = audioCtx.createBufferSource();
+                whiteNoise.buffer = noiseBuffer;
+                const noiseGain = audioCtx.createGain();
+                noiseGain.gain.setValueAtTime(0.55, now);
+                noiseGain.gain.exponentialRampToValueAtTime(0.001, now + 1.1);
+                whiteNoise.connect(noiseGain);
+                noiseGain.connect(audioCtx.destination);
+                whiteNoise.start(now);
+                whiteNoise.stop(now + 1.1);
+
+                [1280, 1345, 920].forEach(freq => {
+                    const screech = audioCtx.createOscillator();
+                    const sGain = audioCtx.createGain();
+                    screech.type = 'square';
+                    screech.frequency.setValueAtTime(freq, now);
+                    screech.frequency.linearRampToValueAtTime(310, now + 0.9);
+                    sGain.gain.setValueAtTime(0.14, now);
+                    sGain.gain.exponentialRampToValueAtTime(0.001, now + 0.95);
+                    screech.connect(sGain);
+                    sGain.connect(audioCtx.destination);
+                    screech.start(now);
+                    screech.stop(now + 0.95);
+                });
+            } catch (e) {}
+        }
+
+        function startEndlessHorrorAudio() {
+            try {
+                initAudio();
+                const drone1 = audioCtx.createOscillator();
+                const drone2 = audioCtx.createOscillator();
+                const droneGain = audioCtx.createGain();
+                drone1.type = 'sawtooth';
+                drone2.type = 'triangle';
+                drone1.frequency.setValueAtTime(44, audioCtx.currentTime);
+                drone2.frequency.setValueAtTime(47.2, audioCtx.currentTime);
+                droneGain.gain.setValueAtTime(0.1, audioCtx.currentTime);
+                drone1.connect(droneGain);
+                drone2.connect(droneGain);
+                droneGain.connect(audioCtx.destination);
+                drone1.start();
+                drone2.start();
+
+                setInterval(() => {
+                    const now = audioCtx.currentTime;
+                    [0, 0.22].forEach((offset, idx) => {
+                        const hbOsc = audioCtx.createOscillator();
+                        const hbGain = audioCtx.createGain();
+                        hbOsc.type = 'sine';
+                        hbOsc.frequency.setValueAtTime(idx === 0 ? 68 : 55, now + offset);
+                        hbOsc.frequency.exponentialRampToValueAtTime(22, now + offset + 0.16);
+                        hbGain.gain.setValueAtTime(0.35, now + offset);
+                        hbGain.gain.exponentialRampToValueAtTime(0.001, now + offset + 0.18);
+                        hbOsc.connect(hbGain);
+                        hbGain.connect(audioCtx.destination);
+                        hbOsc.start(now + offset);
+                        hbOsc.stop(now + offset + 0.18);
+                    });
+                }, 1100);
+            } catch (e) {}
+        }
+
+        function playGlitchTick() {
+            try {
+                initAudio();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(60 + Math.random() * 380, audioCtx.currentTime);
+                gain.gain.setValueAtTime(0.09, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.12);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.12);
+            } catch (e) {}
+        }
+
+        function speakCreepyVoice(text) {
+            try {
+                if ('speechSynthesis' in window) {
+                    const utter = new SpeechSynthesisUtterance(text);
+                    utter.pitch = 0.25;
+                    utter.rate = 0.78;
+                    utter.volume = 1.0;
+                    window.speechSynthesis.speak(utter);
+                }
+            } catch (e) {}
+        }
+
+        // ==========================================
+        // 3. HUJAN KODE MERAH DARAH (BLOOD MATRIX)
+        // ==========================================
+        function startBloodMatrix() {
+            const bCanvas = document.getElementById('blood-matrix');
+            const bCtx = bCanvas.getContext('2d');
+            bCanvas.width = window.innerWidth;
+            bCanvas.height = window.innerHeight;
+
+            const chars = "01X#%&@!?/\<>666";
+            const fontSize = 15;
+            const columns = Math.floor(bCanvas.width / fontSize);
+            const drops = Array(columns).fill(1);
+
+            setInterval(() => {
+                bCtx.fillStyle = "rgba(0, 0, 0, 0.1)";
+                bCtx.fillRect(0, 0, bCanvas.width, bCanvas.height);
+                bCtx.fillStyle = "#ff0000";
+                bCtx.font = "bold " + fontSize + "px monospace";
+
+                for (let i = 0; i < drops.length; i++) {
+                    const text = chars[Math.floor(Math.random() * chars.length)];
+                    bCtx.fillText(text, i * fontSize, drops[i] * fontSize);
+                    if (drops[i] * fontSize > bCanvas.height && Math.random() > 0.96) {
+                        drops[i] = 0;
+                    }
+                    drops[i]++;
+                }
+            }, 38);
+        }
+
+        // ==========================================
+        // 4. LOGIKA KEJUTAN & EKSEKUSI HOROR EKSTREM
+        // ==========================================
+        const sunburstBg = document.getElementById('sunburst-bg');
+        const giftCard = document.getElementById('gift-card');
+        const btnOpenGift = document.getElementById('btn-open-gift');
+        const progressWrap = document.getElementById('progress-wrap');
+        const progressFill = document.getElementById('progress-fill');
+        const loadingMsg = document.getElementById('loading-msg');
+        const logOutput = document.getElementById('log-output');
+        const deviceFootprint = document.getElementById('device-footprint');
+        const scareFlash = document.getElementById('scare-flash');
+        const bar1 = document.getElementById('glitch-bar-1');
+        const bar2 = document.getElementById('glitch-bar-2');
+        const ghostCursor = document.getElementById('ghost-cursor');
+
+        const scaryLogs = [
+            "[!!] INTRUSI FATAL: Payload tersembunyi dieksekusi!",
+            "[>>] Mengambil alih kontrol layar & antarmuka perangkat...",
+            "[>>] Mengakses kamera depan & sensor wajah... [TERKUNCI]",
+            "[!!] PERINGATAN: Mengunci seluruh jalur keluar sistem...",
+            "[>>] Mentransfer paket data terenkripsi ke node bayangan...",
+            "[!!] KONEKSI BALIK PERMANEN — OPERATOR ASING TERHUBUNG.",
+            "[>>] Mengenkripsi sektor memori utama secara berkelanjutan..."
+        ];
+
+        const popupMessages = [
+            { title: "ACCESS DENIED", body: "Izin pengguna dicabut permanen oleh Operator Asing." },
+            { title: "CAMERA LOCKED", body: "Sensor optik sedang merekam wajah di depan layar..." },
+            { title: "NO ESCAPE", body: "Seluruh tombol keluar telah diblokir dari sistem." },
+            { title: "WE SEE YOU", body: "Jangan menoleh ke belakang. Tetap di depan layar." },
+            { title: "DATA STREAMING", body: "Mengirim salinan memori lokal ke server anonim..." }
+        ];
+
+        btnOpenGift.addEventListener('click', () => {
+            btnOpenGift.style.display = 'none';
+            progressWrap.style.display = 'block';
+            playHappyChime();
+
+            try {
+                if (document.documentElement.requestFullscreen) {
+                    document.documentElement.requestFullscreen().catch(() => {});
+                }
+            } catch (e) {}
+
+            let pct = 0;
+            const loadTimer = setInterval(() => {
+                pct += 4;
+                progressFill.style.width = pct + '%';
+                loadingMsg.textContent = `Membuka segel hadiah... ${pct}%`;
+
+                if (pct >= 94) {
+                    clearInterval(loadTimer);
+                    triggerExtremeJumpScare();
+                }
+            }, 55);
+        });
+
+        function triggerExtremeJumpScare() {
+            playExtremeDuar();
+            speakCreepyVoice("System override. You cannot escape.");
+            if (navigator.vibrate) {
+                navigator.vibrate([500, 70, 600, 70, 800]);
+            }
+
+            confettiActive = false;
+            confettiCanvas.style.display = 'none';
+            sunburstBg.style.display = 'none';
+            emojiContainer.style.display = 'none';
+            giftCard.style.display = 'none';
+
+            scareFlash.style.display = 'flex';
+            document.body.style.filter = 'invert(1)';
+
+            setTimeout(() => {
+                document.body.style.filter = 'none';
+                scareFlash.style.display = 'none';
+                activateEndlessHorror();
+            }, 650);
+        }
+
+        function activateEndlessHorror() {
+            document.body.classList.add('hacked-mode');
+            startBloodMatrix();
+            startEndlessHorrorAudio();
+
+            const platform = navigator.platform || "Unknown OS";
+            const res = `${window.screen.width}x${window.screen.height}`;
+            const cores = navigator.hardwareConcurrency || "4";
+            deviceFootprint.innerHTML = `
+                <strong>TARGET DETECTED:</strong> ${platform} | RESOLUSI: ${res} | CPU CORES: ${cores}<br>
+                <strong>STATUS SISTEM:</strong> <span style="color:#ff0000; font-weight:bold;">COMPROMISED — PERMANENT LOCK</span>
+            `;
+
+            setInterval(() => {
+                if (Math.random() > 0.22) {
+                    bar1.style.display = 'block';
+                    bar1.style.top = Math.random() * 95 + 'vh';
+                    bar1.style.height = (Math.random() * 40 + 5) + 'px';
+                    bar1.style.background = Math.random() > 0.5 ? 'rgba(255, 0, 0, 0.55)' : 'rgba(0, 255, 255, 0.35)';
+                } else {
+                    bar1.style.display = 'none';
+                }
+
+                if (Math.random() > 0.42) {
+                    bar2.style.display = 'block';
+                    bar2.style.top = Math.random() * 95 + 'vh';
+                    bar2.style.height = (Math.random() * 22 + 3) + 'px';
+                } else {
+                    bar2.style.display = 'none';
+                }
+
+                const screenEl = document.getElementById('override-screen');
+                if (Math.random() > 0.4) {
+                    const rx = (Math.random() - 0.5) * 30;
+                    const ry = (Math.random() - 0.5) * 20;
+                    screenEl.style.transform = `translate(${rx}px, ${ry}px)`;
+                    playGlitchTick();
+                } else {
+                    screenEl.style.transform = 'translate(0, 0)';
+                }
+
+                if (Math.random() > 0.89) {
+                    scareFlash.style.display = 'flex';
+                    playGlitchTick();
+                    if (navigator.vibrate) navigator.vibrate(200);
+                    setTimeout(() => {
+                        scareFlash.style.display = 'none';
+                    }, 150);
+                }
+            }, 70);
+
+            let logIdx = 0;
+            setInterval(() => {
+                const line = document.createElement('div');
+                const timeNow = new Date().toLocaleTimeString('id-ID', { hour12: false });
+                line.textContent = `[${timeNow}] ${scaryLogs[logIdx % scaryLogs.length]}`;
+                logOutput.appendChild(line);
+                if (logOutput.children.length > 25) {
+                    logOutput.removeChild(logOutput.firstChild);
+                }
+                logOutput.scrollTop = logOutput.scrollHeight;
+                logIdx++;
+            }, 360);
+
+            const activePopups = [];
+            setInterval(() => {
+                const msg = popupMessages[Math.floor(Math.random() * popupMessages.length)];
+                const pop = document.createElement('div');
+                pop.className = 'fake-popup';
+                pop.style.top = (8 + Math.random() * 72) + 'vh';
+                pop.style.left = (5 + Math.random() * 68) + 'vw';
+                pop.innerHTML = `
+                    <div class="fake-popup-header">
+                        <span>⚠ ${msg.title}</span>
+                        <span>[!]</span>
+                    </div>
+                    <div class="fake-popup-body">${msg.body}</div>
+                `;
+                document.body.appendChild(pop);
+                activePopups.push(pop);
+                playGlitchTick();
+
+                if (activePopups.length > 9) {
+                    const oldest = activePopups.shift();
+                    if (oldest && oldest.parentNode) {
+                        oldest.parentNode.removeChild(oldest);
+                    }
+                }
+            }, 950);
+
+            const whispers = ["We see you.", "Do not close this window.", "System compromised."];
+            let wIdx = 0;
+            setInterval(() => {
+                speakCreepyVoice(whispers[wIdx % whispers.length]);
+                wIdx++;
+            }, 6500);
+        }
+
+        document.addEventListener('mousemove', (e) => {
+            if (document.body.classList.contains('hacked-mode')) {
+                const jitterX = (Math.random() - 0.5) * 24;
+                const jitterY = (Math.random() - 0.5) * 24;
+                ghostCursor.style.left = (e.clientX + jitterX) + 'px';
+                ghostCursor.style.top = (e.clientY + jitterY) + 'px';
+            }
+        });
+
+        document.addEventListener('contextmenu', e => e.preventDefault());
+        document.addEventListener('keydown', e => {
+            if (document.body.classList.contains('hacked-mode')) {
+                e.preventDefault();
+                playGlitchTick();
+            }
+        });
+    </script>
+</body>
+</html>
